@@ -1,6 +1,10 @@
 # Changelog – Scenario Budget & Forecast
 Format: [Keep a Changelog](https://keepachangelog.com/), versions: [SemVer](https://semver.org/).
 
+## [1.0.1] – 2026-11-25
+### Changed
+- "More from Usualy Labs" menu now links to SDD to User Stories.
+
 ## [1.0.0] – 2026-11-18
 First public release (tested in the private sandbox as 0.1.0).
 ### Added

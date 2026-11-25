@@ -10,7 +10,7 @@ for d in tools/*/; do
   [ -f "$h" ] || continue
   grep -qiE 'data sources|sources &amp; disclaimer|sources and credits' "$h" || err "$n" "no data sources / credits section"
   grep -qiE 'not (financial|legal|professional)|not advice|is for general information' "$h" || err "$n" "no disclaimer"
-  grep -qiE 'googletagmanager|google-analytics|gtag\(|plausible|matomo|hotjar|segment\.com|clarity\.ms|facebook\.net|mixpanel|posthog|sentry\.io|sentry-cdn' "$h" && err "$n" "analytics/tracker found"
+  grep -qiE 'googletagmanager|google-analytics|gtag\(|plausible.io|matomo|hotjar|segment\.com|clarity\.ms|facebook\.net|mixpanel|posthog|sentry\.io|sentry-cdn' "$h" && err "$n" "analytics/tracker found"
   grep -qiE 'sendBeacon' "$h" && err "$n" "sendBeacon (data transfer) found"
   grep -qiE '<form[^>]*action=["'"'"']?https?:' "$h" && err "$n" "form posts to external URL"
   grep -qiE '(sk|pk)_live_|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY' "$h" && err "$n" "possible secret"

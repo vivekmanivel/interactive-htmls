@@ -1,6 +1,10 @@
 # Changelog – Financial Independence Planner (UK)
 Format: [Keep a Changelog](https://keepachangelog.com/), versions: [SemVer](https://semver.org/).
 
+## [1.0.5] – 2026-11-25
+### Changed
+- "More from Usualy Labs" menu now links to SDD to User Stories.
+
 ## [1.0.4] – 2026-11-18
 ### Changed
 - "More from Usualy Labs" menu now links to Scenario Budget & Forecast.
