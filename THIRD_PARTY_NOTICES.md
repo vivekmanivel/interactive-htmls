@@ -35,6 +35,3 @@ Embedded in sdd-to-user-stories:
 - **mammoth.js**: © Michael Williamson, BSD 2-Clause licence. Redistribution in source and binary forms, with or without modification, is permitted provided that the copyright notice, this list of conditions and the following disclaimer are retained. THE SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES ARE DISCLAIMED.
 - **JSZip 3.7.1** (bundled in mammoth.js): © Stuart Knightley and contributors, MIT licence (also available under GPLv3).
 - **Figtree** and **JetBrains Mono**: SIL Open Font License 1.1 (see LICENSES/).
-
-## Weekly Diet Planner
-Fraunces and Inter (SIL Open Font License 1.1, see LICENSES/) are embedded in weekly-diet-planner.
