@@ -1,6 +1,7 @@
 # Interactive HTMLs
 
 Free, single-file interactive tools by **Usualy Labs**. Each tool is one HTML file: nothing to install, no account, no tracking, and most work offline.
+The [home page](https://vivekmanivel.github.io/interactive-htmls/) groups the tools into themes: Music & Entertainment, Money & Tax, Property & Home, Business & Work, and Education & Learning.
 Every tool has a light, dark or automatic theme.
 
 **Use them online** on this repo's GitHub Pages site, or download any `tools/<name>/index.html` and open it.

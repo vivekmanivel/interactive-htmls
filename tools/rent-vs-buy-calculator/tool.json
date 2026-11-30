@@ -4,7 +4,7 @@
   "version": "1.0.7",
   "status": "approved",
   "summary": "Compare renting and investing the difference against buying over your horizon: stamp duty, mortgage, running and selling costs, house-price growth, investment returns, sensitivity ranges and a Monte Carlo view. Fully offline.",
-  "category": "Property & finance",
+  "category": "Property & Home",
   "data_sources": ["HMRC SDLT (England & NI)", "HMRC 2026/27 tax", "Editable market assumptions"],
   "external_requests": false,
   "data_last_checked": "2026-10",

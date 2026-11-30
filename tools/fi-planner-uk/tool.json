@@ -4,7 +4,7 @@
   "version": "1.0.7",
   "status": "approved",
   "summary": "When could you stop working? Projects cash, GIA, ISA, LISA and pensions to a target age, then models drawdown order, UK tax, State Pension and a Monte Carlo success rate. Fully offline.",
-  "category": "Personal finance",
+  "category": "Money & Tax",
   "data_sources": ["HMRC 2026/27 tax and NI", "GOV.UK ISA, LISA and pension rules", "DWP State Pension"],
   "external_requests": false,
   "data_last_checked": "2026-10",

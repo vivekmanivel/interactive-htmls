@@ -4,32 +4,111 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Interactive HTMLs · Usualy Labs</title>
-<meta name="description" content="Free, private, single-file interactive tools by Usualy Labs.">
+<meta name="description" content="Free, private, single-file interactive tools by Usualy Labs, grouped by theme: music, money and tax, property, business and work, education and learning.">
+<meta name="author" content="Usualy Labs">
+<script>try{var t=localStorage.getItem('tools-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <style>
-:root{--bg:#fafaf7;--fg:#1d1d1b;--mut:#5f6368;--card:#fff;--line:#e3e1da;--acc:#1f6f5c}
-@media (prefers-color-scheme:dark){:root{--bg:#141413;--fg:#ecebe6;--mut:#a6a59f;--card:#1e1e1c;--line:#33322e;--acc:#6cc4a9}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,sans-serif}
-.wrap{max-width:1000px;margin:0 auto;padding:32px 16px}h1{margin:0 0 4px}p.l{color:var(--mut);margin:0 0 28px}
-.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:8px}
-.card h2{font-size:1.1rem;margin:0}.meta{font-size:.82rem;color:var(--mut)}.tag{display:inline-block;font-size:.75rem;border:1px solid var(--line);border-radius:99px;padding:1px 8px;margin:0 4px 4px 0}
-a{color:var(--acc)}.btns{margin-top:auto;display:flex;gap:12px;flex-wrap:wrap}footer{margin-top:40px;font-size:.85rem;color:var(--mut)}
+:root{color-scheme:light;--bg:#F5F7FC;--surface:#FFFFFF;--ink:#0B1640;--muted:#56608A;--line:#DCE2F0;--accent:#0050F0;--accent-soft:#E6EEFF;--pos:#0B7F57;--pos-soft:#E3F5EE;--cash:#8A5A00;--cash-soft:#FFF3D9}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0A0F1F;--surface:#121A30;--ink:#E8ECF8;--muted:#9AA4C4;--line:#25304F;--accent:#6A97FF;--accent-soft:#1A2850;--pos:#45D6A0;--pos-soft:#12302A;--cash:#F2B544;--cash-soft:#33270F}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0A0F1F;--surface:#121A30;--ink:#E8ECF8;--muted:#9AA4C4;--line:#25304F;--accent:#6A97FF;--accent-soft:#1A2850;--pos:#45D6A0;--pos-soft:#12302A;--cash:#F2B544;--cash-soft:#33270F}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 16px 40px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.eyebrow{font:700 12px/1.2 system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{margin:0;font-size:clamp(28px,4vw,40px);line-height:1.1;letter-spacing:-.01em}
+.lede{margin:8px 0 0;color:var(--muted);max-width:62ch}
+.btn{font:600 13.5px system-ui,sans-serif;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 18px}
+.bar input{font:inherit;flex:1 1 280px;max-width:460px;padding:9px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.bar input:focus-visible,.btn:focus-visible,.tile:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.crumb{font-size:14px;color:var(--muted)}.crumb a{text-decoration:none;font-weight:600}
+.tiles{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.tile{display:flex;flex-direction:column;gap:8px;text-align:left;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;cursor:pointer;text-decoration:none;transition:border-color .15s,transform .15s}
+.tile:hover{border-color:var(--accent);transform:translateY(-2px)}
+.tile .ic{width:46px;height:46px;border-radius:12px;background:var(--accent-soft);display:grid;place-items:center;font-size:24px}
+.tile h2{margin:4px 0 0;font-size:19px}
+.tile p{margin:0;color:var(--muted);font-size:14.5px}
+.tile .cnt{font:600 12.5px system-ui,sans-serif;color:var(--accent);margin-top:auto}
+.tile .names{font-size:13px;color:var(--muted)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0;font-size:17px}
+.card p{margin:0;font-size:14.5px}
+.meta{font-size:12.5px;color:var(--muted)}
+.tag{display:inline-block;font-size:11.5px;border:1px solid var(--line);border-radius:99px;padding:1px 8px;margin:0 4px 4px 0;color:var(--muted)}
+.pill{display:inline-block;font:600 11.5px system-ui,sans-serif;border-radius:99px;padding:2px 9px}
+.pill.off{background:var(--pos-soft);color:var(--pos)}.pill.on{background:var(--cash-soft);color:var(--cash)}
+.links{margin-top:auto;display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+.links a:first-child{font-weight:700}
+.empty{color:var(--muted)}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+footer p{margin:6px 0}
+@media (prefers-reduced-motion:reduce){.tile{transition:none}.tile:hover{transform:none}}
 </style>
 </head>
 <body><div class="wrap">
+<header class="top"><div>
+<p class="eyebrow">Usualy Labs</p>
 <h1>Interactive HTMLs</h1>
-<p class="l">Free single-file tools by Usualy Labs. Nothing to install, no accounts, nothing collected.</p>
-<div class="grid" id="grid"></div>
-<footer>Each tool lists its own data sources, credits and disclaimer. Information only, not professional advice. Code under the MIT licence; data under each publisher's licence. Report problems via GitHub Issues.</footer>
+<p class="lede">Free single-file tools. Nothing to install, no accounts, nothing collected. Pick a theme to see its tools, or search them all.</p>
+</div><button class="btn" id="themeBtn" type="button" title="Switch between automatic, light and dark">Theme: Auto</button></header>
+<div class="bar"><input type="search" id="q" placeholder="Search all tools, e.g. mortgage, piano, catchment" autocomplete="off" aria-label="Search all tools"><span class="crumb" id="crumb"></span></div>
+<main id="out" aria-live="polite"></main>
+<footer>
+<p>Each tool lists its own data sources, credits and disclaimer. Everything here is general information, not professional advice of any kind (financial, tax, legal, medical or educational). Provided as is, with no liability accepted to the extent the law allows.</p>
+<p>Usualy Labs collects nothing: no accounts, analytics, cookies or trackers. Code under the MIT licence; data under each publisher's licence. Report problems via GitHub Issues; never post personal or company information there.</p>
+</footer>
 </div>
 <script src="tools.js"></script>
 <script>
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-document.getElementById('grid').innerHTML=(window.TOOLS||[]).map(t=>`<div class="card">
-<h2>${esc(t.title)}</h2><div class="meta">v${esc(t.version)} · ${esc(t.category)} · data checked ${esc(t.data_last_checked)}</div>
+'use strict';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+/* category tiles: id, name in tool.json "category", icon, one-line description */
+const CATS = [
+  ['music', 'Music & Entertainment', '🎹', 'Learn and practise piano chords, inversions and chord trees.'],
+  ['money', 'Money & Tax', '💷', 'Take-home pay, saving and investing, debt, and share-scheme tax.'],
+  ['property', 'Property & Home', '🏠', 'Buying a home: area checks, mortgages, and renting versus buying.'],
+  ['business', 'Business & Work', '💼', 'Payments, cash flow, reconciliation, budgeting and delivery tools.'],
+  ['learning', 'Education & Learning', '🎓', 'School choices and hands-on explainers.'],
+  ['health', 'Health & Lifestyle', '🌿', 'Everyday wellbeing and planning.']
+];
+const TOOLS = (window.TOOLS || []).filter(t => t && t.slug);
+const catOf = t => (CATS.find(c => c[1] === t.category) || ['other', 'Other tools', '🧰', 'More tools.'])[0];
+const cats = [...CATS, ['other', 'Other tools', '🧰', 'More tools.']].map(([id, name, ic, desc]) => ({ id, name, ic, desc, tools: TOOLS.filter(t => catOf(t) === id) })).filter(c => c.tools.length);
+const card = t => `<article class="card">
+<h3>${esc(t.title)}</h3>
+<div class="meta">v${esc(t.version)} · data checked ${esc(t.data_last_checked)}${t.status && t.status !== 'approved' ? ` · <span class="pill on">${esc(t.status)}</span>` : ''}</div>
 <p>${esc(t.summary)}</p>
-<div>${(t.data_sources||[]).map(s=>`<span class="tag">${esc(s)}</span>`).join('')}</div>
-<div class="meta">${t.external_requests?'Fetches public data directly from the sources above':'Runs fully offline'}</div>
-<div class="btns"><a href="tools/${esc(t.slug)}/index.html">Open tool</a><a href="tools/${esc(t.slug)}/README.md">Readme</a><a href="tools/${esc(t.slug)}/CHANGELOG.md">Changes</a></div></div>`).join('')||'<p>No tools yet.</p>';
+<div>${(t.data_sources || []).map(s => `<span class="tag">${esc(s)}</span>`).join('')}</div>
+<div class="meta">${t.external_requests ? '<span class="pill on">Looks up public data online</span> directly from the sources above' : '<span class="pill off">Runs fully offline</span>'}</div>
+<div class="links"><a href="tools/${esc(t.slug)}/">Open tool →</a><a href="tools/${esc(t.slug)}/README.md">Readme</a><a href="tools/${esc(t.slug)}/CHANGELOG.md">Version history</a></div></article>`;
+function view() {
+  const q = document.getElementById('q').value.trim().toLowerCase(), m = location.hash.match(/^#cat=([\w-]+)/), out = document.getElementById('out'), crumb = document.getElementById('crumb');
+  if (q) {
+    const hits = TOOLS.filter(t => [t.title, t.summary, t.category, ...(t.data_sources || [])].join(' ').toLowerCase().includes(q));
+    crumb.innerHTML = `${hits.length} tool${hits.length === 1 ? '' : 's'} match · <a href="#">All themes</a>`;
+    out.innerHTML = hits.length ? `<div class="grid">${hits.map(card).join('')}</div>` : '<p class="empty">No tools match that search.</p>';
+    return;
+  }
+  const c = m && cats.find(x => x.id === m[1]);
+  if (c) {
+    crumb.innerHTML = `<a href="#">All themes</a> › ${esc(c.name)}`;
+    out.innerHTML = `<h2 style="margin:0 0 4px">${c.ic} ${esc(c.name)}</h2><p class="lede" style="margin:0 0 16px">${esc(c.desc)}</p><div class="grid">${c.tools.map(card).join('')}</div>`;
+    document.title = c.name + ' · Interactive HTMLs · Usualy Labs';
+    return;
+  }
+  crumb.textContent = `${TOOLS.length} tools in ${cats.length} themes`;
+  document.title = 'Interactive HTMLs · Usualy Labs';
+  out.innerHTML = cats.length ? `<div class="tiles">${cats.map(c => `<a class="tile" href="#cat=${c.id}"><span class="ic" aria-hidden="true">${c.ic}</span><h2>${esc(c.name)}</h2><p>${esc(c.desc)}</p><span class="names">${c.tools.map(t => esc(t.title)).join(' · ')}</span><span class="cnt">${c.tools.length} tool${c.tools.length === 1 ? '' : 's'} →</span></a>`).join('')}</div>` : '<p class="empty">No tools yet.</p>';
+}
+addEventListener('hashchange', () => { document.getElementById('q').value = ''; view(); scrollTo({ top: 0 }); });
+document.getElementById('q').addEventListener('input', view);
+function applyTheme(t) { if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); else document.documentElement.removeAttribute('data-theme'); document.getElementById('themeBtn').textContent = 'Theme: ' + (t === 'light' ? 'Light' : t === 'dark' ? 'Dark' : 'Auto'); }
+function getTheme() { try { return localStorage.getItem('tools-theme') || 'auto'; } catch (e) { return 'auto'; } }
+document.getElementById('themeBtn').onclick = () => { const o = ['auto', 'light', 'dark'], n = o[(o.indexOf(getTheme()) + 1) % 3]; try { localStorage.setItem('tools-theme', n); } catch (e) {} applyTheme(n); };
+applyTheme(getTheme()); view();
 </script>
 </body></html>

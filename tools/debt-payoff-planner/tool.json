@@ -4,7 +4,7 @@
   "version": "1.0.7",
   "status": "approved",
   "summary": "Plan paying off several debts: avalanche, snowball or custom order, month-by-month schedule, debt-free date and interest saved, lump sums, balance-transfer and consolidation-loan checks. Any currency, UK examples. Fully offline.",
-  "category": "Personal finance",
+  "category": "Money & Tax",
   "data_sources": ["FCA consumer credit rules (UK examples)", "Illustrative example debts"],
   "external_requests": false,
   "data_last_checked": "2026-10",

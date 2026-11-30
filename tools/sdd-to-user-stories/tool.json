@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "status": "approved",
   "summary": "Turn a solution design document (Word, PDF, Confluence or text) into epics and user stories with acceptance criteria, check their quality, and export to Jira, Azure DevOps, Excel or Markdown. Optional prompt pack for your own AI assistant. Fully offline.",
-  "category": "Learning",
+  "category": "Business & Work",
   "data_sources": ["Your own design document", "PDF.js", "mammoth.js"],
   "external_requests": false,
   "data_last_checked": "2026-11",
