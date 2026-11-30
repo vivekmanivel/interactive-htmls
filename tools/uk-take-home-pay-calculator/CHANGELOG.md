@@ -1,6 +1,10 @@
 # Changelog – UK Take-Home Pay & Contracting Calculator
 Format: [Keep a Changelog](https://keepachangelog.com/), versions: [SemVer](https://semver.org/).
 
+## [1.0.6] – 2026-11-30
+### Changed
+- "More from Usualy Labs" menu now links to the Weekly Diet Planner.
+
 ## [1.0.5] – 2026-11-25
 ### Changed
 - "More from Usualy Labs" menu now links to SDD to User Stories.

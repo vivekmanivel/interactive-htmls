@@ -9,11 +9,12 @@ for d in tools/*/; do
   for f in index.html README.md CHANGELOG.md tool.json; do [ -f "$t/$f" ] || err "$n" "missing $f"; done
   [ -f "$h" ] || continue
   grep -qiE 'data sources|sources &amp; disclaimer|sources and credits' "$h" || err "$n" "no data sources / credits section"
-  grep -qiE 'not (financial|legal|professional)|not advice|is for general information' "$h" || err "$n" "no disclaimer"
+  grep -qiE 'not (financial|legal|professional|medical|dietetic|tax)|not advice|is for general information' "$h" || err "$n" "no disclaimer"
   grep -qiE 'googletagmanager|google-analytics|gtag\(|plausible.io|matomo|hotjar|segment\.com|clarity\.ms|facebook\.net|mixpanel|posthog|sentry\.io|sentry-cdn' "$h" && err "$n" "analytics/tracker found"
   grep -qiE 'sendBeacon' "$h" && err "$n" "sendBeacon (data transfer) found"
   grep -qiE '<form[^>]*action=["'"'"']?https?:' "$h" && err "$n" "form posts to external URL"
-  grep -qiE '(sk|pk)_live_|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY' "$h" && err "$n" "possible secret"
+  # case-sensitive, and embedded fonts/images (base64) are skipped: random letters there are not keys
+  sed -E 's#base64,[A-Za-z0-9+/=]+#base64,#g' "$h" | grep -qE '(sk|pk)_live_|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY' && err "$n" "possible secret"
   grep -qiE '<script[^>]+src=["'"'"']?https?:' "$h" && err "$n" "external script (must be inlined)"
   # Private-only personal/company blocklist, checked on the four published files (reference/ folders stay private)
   if [ -f .forbidden-patterns ]; then

@@ -1,6 +1,10 @@
 # Changelog – Statement Reconciliation
 Format: [Keep a Changelog](https://keepachangelog.com/), versions: [SemVer](https://semver.org/).
 
+## [1.0.4] – 2026-11-30
+### Changed
+- "More from Usualy Labs" menu now links to the Weekly Diet Planner.
+
 ## [1.0.3] – 2026-11-25
 ### Changed
 - "More from Usualy Labs" menu now links to SDD to User Stories.
