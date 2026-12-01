@@ -75,9 +75,10 @@ const CATS = [
   ['learning', 'Education & Learning', '🎓', 'School choices and hands-on explainers.'],
   ['health', 'Health & Lifestyle', '🌿', 'Everyday wellbeing and planning.']
 ];
-const TOOLS = (window.TOOLS || []).filter(t => t && t.slug);
+const AZ = (a, b) => String(a).localeCompare(String(b), "en-GB", { sensitivity: "base", numeric: true });
+const TOOLS = (window.TOOLS || []).filter(t => t && t.slug).sort((a, b) => AZ(a.title, b.title));
 const catOf = t => (CATS.find(c => c[1] === t.category) || ['other', 'Other tools', '🧰', 'More tools.'])[0];
-const cats = [...CATS, ['other', 'Other tools', '🧰', 'More tools.']].map(([id, name, ic, desc]) => ({ id, name, ic, desc, tools: TOOLS.filter(t => catOf(t) === id) })).filter(c => c.tools.length);
+const cats = [...CATS, ['other', 'Other tools', '🧰', 'More tools.']].map(([id, name, ic, desc]) => ({ id, name, ic, desc, tools: TOOLS.filter(t => catOf(t) === id) })).filter(c => c.tools.length).sort((a, b) => (a.id === "other") - (b.id === "other") || AZ(a.name, b.name));
 const card = t => `<article class="card">
 <h3>${esc(t.title)}</h3>
 <div class="meta">v${esc(t.version)} · data checked ${esc(t.data_last_checked)}${t.status && t.status !== 'approved' ? ` · <span class="pill on">${esc(t.status)}</span>` : ''}</div>
